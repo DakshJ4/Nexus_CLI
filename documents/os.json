@@ -1,0 +1,263 @@
+{
+    "version": "1.0",
+    "domain": "os",
+    "tools": [
+        {
+            "tool": "os",
+            "function": "list_directory",
+            "description": "List the files and directories inside a specified directory.",
+            "use_when": [
+                "The user asks what files or directories exist in a directory.",
+                "The planner needs to inspect directory contents before performing another filesystem operation.",
+                "The planner needs to discover files relevant to a later action."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the directory whose contents should be listed."
+                }
+            ],
+            "returns": "A list of filesystem entries containing information such as name, path, and type.",
+            "examples": [
+                "List the files in a project directory.",
+                "Inspect a directory before reading a file.",
+                "Find files matching a later operation."
+            ],
+            "safety": []
+        },
+        {
+            "tool": "os",
+            "function": "read_file",
+            "description": "Read the contents of a text file.",
+            "use_when": [
+                "The user asks to read or inspect a file.",
+                "The planner needs file contents for a later action.",
+                "Another action depends on information contained in a local file."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the file to read."
+                }
+            ],
+            "returns": "The textual contents of the requested file.",
+            "examples": [
+                "Read a Markdown file.",
+                "Read a source-code file.",
+                "Inspect a configuration file."
+            ],
+            "safety": []
+        },
+        {
+            "tool": "os",
+            "function": "write_file",
+            "description": "Create a new file or overwrite the contents of an existing file.",
+            "use_when": [
+                "The user asks to create a file.",
+                "The user asks to write content to a file.",
+                "The user explicitly asks to replace the contents of an existing file."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the file to create or modify."
+                },
+                {
+                    "name": "content",
+                    "type": "string",
+                    "required": true,
+                    "description": "Complete content that should be written to the file."
+                }
+            ],
+            "returns": "Information about the written file, including its path and resulting status.",
+            "examples": [
+                "Create a new Markdown file.",
+                "Write generated source code to a file.",
+                "Replace the contents of an existing text file."
+            ],
+            "safety": [
+                "The execution layer must validate the target path before writing.",
+                "The execution layer must enforce filesystem access restrictions."
+            ]
+        },
+        {
+            "tool": "os",
+            "function": "create_directory",
+            "description": "Create a directory at the specified path.",
+            "use_when": [
+                "The user asks to create a folder.",
+                "A later filesystem action requires a directory that does not yet exist.",
+                "The planner needs to create a directory structure."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the directory to create."
+                }
+            ],
+            "returns": "Information about the created directory.",
+            "examples": [
+                "Create a new project directory.",
+                "Create a directory before writing files into it.",
+                "Create a nested directory structure."
+            ],
+            "safety": [
+                "The execution layer must validate the target path before creating the directory.",
+                "The execution layer must enforce filesystem access restrictions."
+            ]
+        },
+        {
+            "tool": "os",
+            "function": "delete_file",
+            "description": "Delete a file from the filesystem.",
+            "use_when": [
+                "The user explicitly asks to delete a file.",
+                "A planned workflow requires removing a specific file."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the file to delete."
+                }
+            ],
+            "returns": "Information indicating whether the file was deleted successfully.",
+            "examples": [
+                "Delete an unwanted file.",
+                "Remove a generated temporary file."
+            ],
+            "safety": [
+                "This operation is destructive.",
+                "The execution layer must validate the target path before deletion.",
+                "The execution layer must enforce filesystem access restrictions."
+            ]
+        },
+        {
+            "tool": "os",
+            "function": "copy_file",
+            "description": "Copy a file from one filesystem location to another.",
+            "use_when": [
+                "The user asks to make a copy of a file.",
+                "A workflow requires duplicating a file before modification.",
+                "A file needs to be copied into another directory."
+            ],
+            "arguments": [
+                {
+                    "name": "source",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the source file."
+                },
+                {
+                    "name": "destination",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path where the copied file should be created."
+                }
+            ],
+            "returns": "Information about the copied file and destination.",
+            "examples": [
+                "Copy a configuration file as a backup.",
+                "Copy a document into another directory.",
+                "Duplicate a source file."
+            ],
+            "safety": [
+                "The execution layer must validate both source and destination paths.",
+                "The execution layer must enforce filesystem access restrictions."
+            ]
+        },
+        {
+            "tool": "os",
+            "function": "move_file",
+            "description": "Move or rename a file from one filesystem location to another.",
+            "use_when": [
+                "The user asks to move a file.",
+                "The user asks to rename a file.",
+                "A workflow requires changing the location of a file."
+            ],
+            "arguments": [
+                {
+                    "name": "source",
+                    "type": "string",
+                    "required": true,
+                    "description": "Current path of the file."
+                },
+                {
+                    "name": "destination",
+                    "type": "string",
+                    "required": true,
+                    "description": "New path of the file."
+                }
+            ],
+            "returns": "Information about the moved file and its new location.",
+            "examples": [
+                "Rename a file.",
+                "Move a file into another directory.",
+                "Organize files into another directory."
+            ],
+            "safety": [
+                "The execution layer must validate both source and destination paths.",
+                "The execution layer must enforce filesystem access restrictions."
+            ]
+        },
+        {
+            "tool": "os",
+            "function": "file_exists",
+            "description": "Check whether a file or directory exists at a specified path.",
+            "use_when": [
+                "The planner needs to verify whether a filesystem path exists.",
+                "A later action depends on the existence of a file or directory.",
+                "The user asks whether a specific file exists."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path to check."
+                }
+            ],
+            "returns": "Information indicating whether the path exists and, when applicable, whether it is a file or directory.",
+            "examples": [
+                "Check whether a configuration file exists.",
+                "Verify that a directory was created.",
+                "Check whether a target file exists before writing or deleting it."
+            ],
+            "safety": []
+        },
+        {
+            "tool": "os",
+            "function": "get_file_info",
+            "description": "Retrieve metadata about a file or directory.",
+            "use_when": [
+                "The user asks for information about a file.",
+                "The planner needs metadata before another filesystem operation.",
+                "A workflow needs to inspect file properties."
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": "Path of the file or directory."
+                }
+            ],
+            "returns": "Metadata such as name, path, type, size, created time, and modified time.",
+            "examples": [
+                "Get the size of a file.",
+                "Check when a file was modified.",
+                "Inspect metadata before processing a file."
+            ],
+            "safety": []
+        }
+    ]
+}
